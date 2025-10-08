@@ -3,8 +3,8 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: car_rent
-      POSTGRES_USER: car
-      POSTGRES_PASSWORD: car
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
     ports:
       - "5432:5432"
     healthcheck:
