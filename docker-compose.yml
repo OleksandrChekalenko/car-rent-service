@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: car_rent
+      POSTGRES_USER: car
+      POSTGRES_PASSWORD: car
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U car"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/car_rent
+      DB_USERNAME: car
+      DB_PASSWORD: car
+      DB_DRIVER: org.postgresql.Driver
+    ports:
+      - "8080:8080"
+
+
