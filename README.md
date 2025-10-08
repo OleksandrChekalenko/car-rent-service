@@ -1,6 +1,6 @@
 # Car Rent Service (Java 21, Spring Boot)
 
-## Add an istruction how to run the application, even if it is standard and simple
+## We have to add an istruction how to run the application, even if it is standard and simple
 
 Endpoints to trigger:
 
