@@ -7,7 +7,6 @@ import com.chekalenko.car_rent_service.model.response.ReservationResponse;
 import com.chekalenko.car_rent_service.service.ReservationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -30,7 +29,7 @@ public class ReservationController {
     }
 
     @GetMapping("/availability")
-    public ResponseEntity<CarAvailabilityResponse> getAvailability(@RequestParam CarType carType, @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+    public ResponseEntity<CarAvailabilityResponse> getAvailability(@RequestParam CarType carType, @RequestParam LocalDate date) {
         return ResponseEntity.ok(new CarAvailabilityResponse(reservationService.availableOn(carType, date)));
     }
 }
