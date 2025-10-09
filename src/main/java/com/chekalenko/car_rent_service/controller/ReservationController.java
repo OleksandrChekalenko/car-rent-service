@@ -16,12 +16,12 @@ import java.time.LocalDate;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v1/reservations")
 public class ReservationController {
 
     private final ReservationService reservationService;
 
-    @PostMapping("/reservations")
+    @PostMapping("/reserve")
     public ResponseEntity<ReservationResponse> createReservation(@Valid @RequestBody ReservationRequest request) {
         boolean accepted = reservationService.reserve(request);
         return ResponseEntity
