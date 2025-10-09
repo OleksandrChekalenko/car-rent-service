@@ -47,6 +47,7 @@ public class ReservationAvailabilityRepository implements ReservationRepository 
             return false;
         }
         //not the best decompositions, but)
+        //also we have to work with dto
         ReservationEntity reservation = saveAndGetReservationEntity(carType, startDate, numberOfDays);
 
         return createAndSaveReservationDay(carType, startDate, numberOfDays, reservation);
